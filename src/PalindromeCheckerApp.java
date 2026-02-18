@@ -1,23 +1,34 @@
 /**
- * UC1: Application Entry & Welcome Message
- * This class serves as the entry point for the Palindrome Checker App.
+ * UC2: Hardcoded Palindrome Validation
+ * Goal: Check if a predefined string is a palindrome using basic loops.
  */
 public class PalindromeCheckerApp {
 
-    // The Main Method: The entry point of the Java application
     public static void main(String[] args) {
+        // UC1: Welcome Message
+        System.out.println("=================================");
+        System.out.println("     PALINDROME CHECKER APP      ");
+        System.out.println("           Version 2.0           ");
+        System.out.println("=================================");
 
-        // Defining application details
-        String appName = "PalindromeChecker App";
-        String appVersion = "v1.0.0";
+        // UC2: Hardcoded Palindrome Logic
+        String input = "madam"; // Hardcoded string literal
+        boolean isPalindrome = true;
+        int length = input.length();
 
-        // Displaying the Welcome Message and App Details
-        System.out.println("========================================");
-        System.out.println("   Welcome to the " + appName);
-        System.out.println("   Version: " + appVersion);
-        System.out.println("========================================");
+        // Hint: Loop only till half of the string length
+        for (int i = 0; i < length / 2; i++) {
+            if (input.charAt(i) != input.charAt(length - 1 - i)) {
+                isPalindrome = false;
+                break;
+            }
+        }
 
-        // Program flow control: transition to next logic or exit
-        System.out.println("Initialization complete. Ready for validation.");
+        // Conditional Statement to display the result
+        if (isPalindrome) {
+            System.out.println("The string \"" + input + "\" is a Palindrome.");
+        } else {
+            System.out.println("The string \"" + input + "\" is NOT a Palindrome.");
+        }
     }
 }
