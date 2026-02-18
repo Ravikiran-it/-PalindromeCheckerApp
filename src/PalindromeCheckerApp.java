@@ -1,30 +1,23 @@
-import java.util.Scanner;
+/**
+ * UC1: Application Entry & Welcome Message
+ * This class serves as the entry point for the Palindrome Checker App.
+ */
 public class PalindromeCheckerApp {
-        public static void main(String[] args) {
 
-            Scanner scanner = new Scanner(System.in);
+    // The Main Method: The entry point of the Java application
+    public static void main(String[] args) {
 
-            System.out.println("📘 PALINDROME CHECKER APP - UC3");
-            System.out.println("--------------------------------");
-            System.out.print("Enter a string to check: ");
+        // Defining application details
+        String appName = "PalindromeChecker App";
+        String appVersion = "v1.0.0";
 
-            String original = scanner.nextLine();
-            String reversed = "";
+        // Displaying the Welcome Message and App Details
+        System.out.println("========================================");
+        System.out.println("   Welcome to the " + appName);
+        System.out.println("   Version: " + appVersion);
+        System.out.println("========================================");
 
-            // Reverse string using for loop
-            for (int i = original.length() - 1; i >= 0; i--) {
-                reversed = reversed + original.charAt(i);
-            }
-
-            // Compare original and reversed using equals()
-            if (original.equals(reversed)) {
-                System.out.println("✅ The given string is a Palindrome.");
-            } else {
-                System.out.println("❌ The given string is NOT a Palindrome.");
-            }
-
-            scanner.close();
-        }
+        // Program flow control: transition to next logic or exit
+        System.out.println("Initialization complete. Ready for validation.");
     }
-
-
+}
