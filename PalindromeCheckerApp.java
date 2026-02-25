@@ -1,25 +1,28 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 public class PalindromeCheckerApp {
-    public static void main(String[] args) {
-        String input = "refer";
-        Deque<Character> deque = new ArrayDeque<>();
 
-        for (char c : input.toCharArray()) {
-            deque.add(c);
-        }
+    public static void main(String[] args) {
+
+        String input = "madam";
+
+        // Convert string to char array
+        char[] chars = input.toCharArray();
+
+        int start = 0;
+        int end = chars.length - 1;
 
         boolean isPalindrome = true;
 
-        while (deque.size() > 1) {
-            if (deque.removeFirst() != deque.removeLast()) {
+        // Two pointer technique
+        while (start < end) {
+            if (chars[start] != chars[end]) {
                 isPalindrome = false;
                 break;
             }
+            start++;
+            end--;
         }
 
-        System.out.println("Input : " + input);
-        System.out.println("Is Palindrome? : " + isPalindrome);
+        System.out.println("Input: " + input);
+        System.out.println("Is Palindrome? " + isPalindrome);
     }
 }
